@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Yash Sargwan | SEO Portfolio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-black: #0b0b0b;
+      --card-black: #141414;
+      --netflix-red: #e50914;
+      --text-light: #e5e5e5;
+      --text-muted: #9e9e9e;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-black);
+      color: var(--text-light);
+      line-height: 1.6;
+    }
+
+    a {
+      color: var(--netflix-red);
+      text-decoration: none;
+    }
+
+    /* Header */
+    header {
+      padding: 40px 8%;
+      border-bottom: 1px solid #1f1f1f;
+    }
+
+    header h1 {
+      font-size: 42px;
+      font-weight: 700;
+      color: var(--netflix-red);
+    }
+
+    header p {
+      max-width: 700px;
+      color: var(--text-muted);
+      margin-top: 10px;
+      font-size: 16px;
+    }
+
+    /* Sections */
+    section {
+      padding: 50px 8%;
+    }
+
+    h2 {
+      font-size: 28px;
+      margin-bottom: 25px;
+      position: relative;
+    }
+
+    h2::after {
+      content: '';
+      width: 60px;
+      height: 3px;
+      background: var(--netflix-red);
+      position: absolute;
+      left: 0;
+      bottom: -8px;
+    }
+
+    /* Cards */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 25px;
+    }
+
+    .card {
+      background: var(--card-black);
+      padding: 25px;
+      border-radius: 8px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+      transform: scale(1.04);
+      box-shadow: 0 15px 40px rgba(0,0,0,0.6);
+    }
+
+    .card h3 {
+      color: var(--netflix-red);
+      margin-bottom: 10px;
+      font-size: 18px;
+    }
+
+    .card p {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    /* Skills */
+    .skills span {
+      display: inline-block;
+      background: #1f1f1f;
+      padding: 8px 14px;
+      margin: 6px;
+      border-radius: 20px;
+      font-size: 13px;
+    }
+
+    /* Footer */
+    footer {
+      padding: 30px 8%;
+      text-align: center;
+      border-top: 1px solid #1f1f1f;
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+
+    footer span {
+      color: var(--netflix-red);
+    }
+
+    /* Responsive */
+    @media(max-width: 768px) {
+      header h1 {
+        font-size: 32px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Header -->
+  <header>
+    <h1>Yash Sargwan</h1>
+    <p>
+      SEO Executive & Digital Marketer helping brands rank competitive keywords,
+      build authority, and achieve sustainable organic growth.
+    </p>
+  </header>
+
+  <!-- Professional Summary -->
+  <section>
+    <h2>Professional Summary</h2>
+    <div class="card">
+      <p>
+        Results-driven SEO professional with hands-on experience across finance,
+        stock market education, e-commerce, lifestyle brands, gemstones, and
+        content-led websites. I specialize in SEO strategies combining keyword
+        research, content optimization, and technical SEO to deliver long-term
+        rankings and consistent organic traffic.
+      </p>
+    </div>
+  </section>
+
+  <!-- Core Skills -->
+  <section>
+    <h2>Core SEO Skills</h2>
+    <div class="skills">
+      <span>Keyword Research & Intent Mapping</span>
+      <span>On-Page SEO</span>
+      <span>Technical SEO</span>
+      <span>Content SEO & Blogging</span>
+      <span>Backlink Building</span>
+      <span>Local SEO</span>
+      <span>E-commerce SEO</span>
+      <span>SEO Analytics & Reporting</span>
+    </div>
+  </section>
+
+  <!-- Tools -->
+  <section>
+    <h2>Tools & Platforms</h2>
+    <div class="skills">
+      <span>Google Search Console</span>
+      <span>Google Analytics (GA4)</span>
+      <span>Ahrefs / SEMrush</span>
+      <span>Screaming Frog</span>
+      <span>Ubersuggest</span>
+      <span>WordPress</span>
+      <span>Shopify</span>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section>
+    <h2>SEO Projects & Experience</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Finance & Stock Market SEO</h3>
+        <p>
+          SEO-optimized blogs targeting high-intent keywords like
+          <strong>stock market course</strong> and share-price queries (NMDC,
+          RVNL, Tata Capital) with featured-snippet focused structure.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>E-commerce & Lifestyle SEO</h3>
+        <p>
+          Product & category page optimization, image SEO, internal linking,
+          and blog-led traffic strategies for lifestyle brands.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Crystals & Gemstone Content SEO</h3>
+        <p>
+          Long-form informational blogs on Selenite, Crystal Bracelets,
+          Piezoelectric Crystals, and Koh-i-Noor using semantic SEO.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Methodology -->
+  <section>
+    <h2>SEO Methodology</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>1. Research & Strategy</h3>
+        <p>Keyword research, competitor analysis, and intent-based SEO roadmaps.</p>
+      </div>
+      <div class="card">
+        <h3>2. On-Page & Technical SEO</h3>
+        <p>Optimizing structure, content, speed, indexing, and internal links.</p>
+      </div>
+      <div class="card">
+        <h3>3. Content & Authority</h3>
+        <p>SEO-friendly content with white-hat backlink building.</p>
+      </div>
+      <div class="card">
+        <h3>4. Tracking & Optimization</h3>
+        <p>Continuous performance tracking and refinement for growth.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Industries -->
+  <section>
+    <h2>Industries Worked With</h2>
+    <div class="skills">
+      <span>Stock Market & Finance</span>
+      <span>Home Decor & Lifestyle</span>
+      <span>Gemstones & Jewelry</span>
+      <span>E-commerce Brands</span>
+      <span>Education & Training</span>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    © 2025 <span>Rishe Sargwan</span> • SEO Portfolio • Organic Growth Focused
+  </footer>
+
+</body>
+</html>
