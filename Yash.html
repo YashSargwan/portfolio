@@ -2,187 +2,743 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Yash Sargwan | SEO Portfolio</title>
+  <title>Yash Sargwan | Performance Marketing & SEO</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <!-- Google Font -->
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <!-- Fonts: Titillium Web is the typeface used across official F1 broadcast graphics; JetBrains Mono for timing-style data -->
+  <link href="https://fonts.googleapis.com/css2?family=Titillium+Web:ital,wght@0,300;0,400;0,600;0,700;0,900;1,700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 
   <style>
     :root {
-      --bg-black: #0b0b0b;
-      --card-black: #141414;
-      --netflix-red: #e50914;
-      --text-light: #e5e5e5;
-      --text-muted: #9e9e9e;
+      --bg-black: #0a0a0d;
+      --surface: #17171c;
+      --surface-alt: #1e1e25;
+      --line: #2a2a32;
+      --f1-red: #e10600;
+      --f1-red-dim: #8f0800;
+      --white: #f2f2f0;
+      --muted: #8d8d95;
+      --yellow: #ffcc00;
     }
 
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: 'Inter', sans-serif;
-    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
 
     body {
       background-color: var(--bg-black);
-      color: var(--text-light);
-      line-height: 1.6;
+      color: var(--white);
+      font-family: 'Titillium Web', sans-serif;
+      font-weight: 300;
+      line-height: 1.65;
+      background-image:
+        linear-gradient(180deg, rgba(225,6,0,0.04), transparent 300px);
     }
 
-    a {
-      color: var(--netflix-red);
-      text-decoration: none;
+    a { color: var(--f1-red); text-decoration: none; }
+
+    .mono { font-family: 'JetBrains Mono', monospace; }
+
+    .eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--f1-red);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .eyebrow::before {
+      content: '';
+      width: 22px;
+      height: 2px;
+      background: var(--f1-red);
     }
 
-    /* Header */
+    /* ===== Header / Hero ===== */
     header {
-      padding: 40px 8%;
-      border-bottom: 1px solid #1f1f1f;
+      position: relative;
+      padding: 70px 8% 60px;
+      overflow: hidden;
+      border-bottom: 1px solid var(--line);
+    }
+
+    header::after {
+      content: '';
+      position: absolute;
+      top: -40%;
+      right: -8%;
+      width: 380px;
+      height: 220%;
+      background: linear-gradient(100deg, transparent 45%, var(--f1-red) 46%, var(--f1-red) 50%, var(--surface-alt) 51%, var(--surface-alt) 55%, transparent 56%);
+      opacity: 0.9;
+      transform: rotate(0deg);
+      pointer-events: none;
+    }
+
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      position: relative;
+      z-index: 1;
+    }
+
+    .driver-number {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--bg-black);
+      background: var(--white);
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
     }
 
     header h1 {
-      font-size: 42px;
-      font-weight: 700;
-      color: var(--netflix-red);
+      font-size: 54px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      line-height: 1.05;
+      position: relative;
+      z-index: 1;
+      margin-top: 18px;
     }
 
-    header p {
-      max-width: 700px;
-      color: var(--text-muted);
-      margin-top: 10px;
+    header .role {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--f1-red);
+      margin-top: 6px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      position: relative;
+      z-index: 1;
+    }
+
+    header p.tagline {
+      max-width: 640px;
+      color: var(--muted);
+      margin-top: 18px;
       font-size: 16px;
+      font-weight: 300;
+      position: relative;
+      z-index: 1;
     }
 
-    /* Sections */
-    section {
-      padding: 50px 8%;
+    .stat-strip {
+      display: flex;
+      gap: 40px;
+      margin-top: 36px;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 1;
     }
+    .stat-strip div {
+      border-left: 2px solid var(--f1-red);
+      padding-left: 14px;
+    }
+    .stat-strip .num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 26px;
+      font-weight: 700;
+    }
+    .stat-strip .label {
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* ===== Sections ===== */
+    section { padding: 60px 8%; }
 
     h2 {
-      font-size: 28px;
-      margin-bottom: 25px;
+      font-size: 26px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 30px;
       position: relative;
+      padding-bottom: 14px;
     }
-
     h2::after {
       content: '';
-      width: 60px;
-      height: 3px;
-      background: var(--netflix-red);
+      width: 70px;
+      height: 4px;
+      background: var(--f1-red);
       position: absolute;
       left: 0;
-      bottom: -8px;
+      bottom: 0;
     }
+    h2 span.sub {
+      display: block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 2px;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-top: 6px;
+    }
+    .compound {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--muted);
+      border: 1px solid var(--line);
+      padding: 4px 12px 4px 9px;
+      border-radius: 20px;
+      margin-left: 16px;
+      vertical-align: middle;
+    }
+    .compound::before {
+      content: '';
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    .compound-soft::before { background: var(--f1-red); box-shadow: 0 0 6px rgba(225,6,0,0.6); }
+    .compound-medium::before { background: var(--yellow); box-shadow: 0 0 6px rgba(255,204,0,0.5); }
+    .compound-hard::before { background: #f2f2f0; }
 
-    /* Cards */
+    /* ===== Cards / Grid ===== */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 25px;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 22px;
     }
 
     .card {
-      background: var(--card-black);
-      padding: 25px;
-      border-radius: 8px;
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 26px;
+      border-radius: 4px;
+      position: relative;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--f1-red);
     }
 
-    .card:hover {
-      transform: scale(1.04);
-      box-shadow: 0 15px 40px rgba(0,0,0,0.6);
+    .card .pos {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--f1-red);
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+      display: block;
     }
+    .card .pos.p1 { color: #ffd447; }
+    .card .pos.p2 { color: #d7d7dd; }
+    .card .pos.p3 { color: #cd8a52; }
 
     .card h3 {
-      color: var(--netflix-red);
+      color: var(--white);
       margin-bottom: 10px;
       font-size: 18px;
+      font-weight: 700;
+      text-transform: uppercase;
     }
 
-    .card p {
+    .card p, .card ul {
       font-size: 14px;
-      color: var(--text-muted);
+      color: var(--muted);
+      font-weight: 300;
+    }
+    .card ul { padding-left: 18px; margin-top: 6px; }
+    .card ul li { margin-bottom: 4px; }
+
+    /* Experience */
+    .exp-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 20px;
+      padding: 24px 0;
+      border-bottom: 1px solid var(--line);
+      flex-wrap: wrap;
+    }
+    .exp-item:first-of-type { padding-top: 0; }
+    .exp-left h3 {
+      font-size: 19px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--white);
+    }
+    .exp-left .company {
+      color: var(--f1-red);
+      font-weight: 600;
+      font-size: 14px;
+      margin-top: 3px;
+    }
+    .exp-left p {
+      color: var(--muted);
+      font-size: 14px;
+      margin-top: 10px;
+      max-width: 620px;
+    }
+    .exp-right {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--muted);
+      text-align: right;
+      white-space: nowrap;
+    }
+    .badge {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 1px;
+      color: var(--yellow);
+      border: 1px solid var(--yellow);
+      padding: 3px 8px;
+      border-radius: 3px;
+      margin-top: 8px;
     }
 
-    /* Skills */
+    /* Skills tags */
     .skills span {
       display: inline-block;
-      background: #1f1f1f;
-      padding: 8px 14px;
-      margin: 6px;
-      border-radius: 20px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--white);
+      padding: 9px 16px;
+      margin: 6px 8px 0 0;
+      border-radius: 3px;
       font-size: 13px;
+      font-weight: 400;
+    }
+    .skills span:hover { border-color: var(--f1-red); color: var(--f1-red); }
+
+    /* Race Strategy (Qualifying sectors) */
+    .quali-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .quali-card {
+      padding: 28px 24px;
+      border-right: 1px solid var(--line);
+      background: var(--surface);
+    }
+    .quali-card:last-child { border-right: none; background: var(--surface-alt); }
+    .quali-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--f1-red);
+      letter-spacing: 1px;
+    }
+    .quali-card:last-child .quali-tag { color: var(--yellow); }
+    .quali-card h3 {
+      margin-top: 8px;
+      font-size: 16px;
+      text-transform: uppercase;
+      color: var(--white);
+      font-weight: 700;
+    }
+    .quali-card p {
+      margin-top: 8px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Partner garage (freelance clients) */
+    .partners {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+    }
+    .partner-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--f1-red);
+      padding: 20px 22px;
+      border-radius: 3px;
+    }
+    .partner-card .ptag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 1.5px;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+    .partner-card h3 {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--white);
+      margin-top: 6px;
+      text-transform: uppercase;
+    }
+    .partner-card p {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 6px;
     }
 
     /* Footer */
     footer {
-      padding: 30px 8%;
+      padding: 34px 8%;
       text-align: center;
-      border-top: 1px solid #1f1f1f;
-      color: var(--text-muted);
-      font-size: 13px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 12px;
+      font-family: 'JetBrains Mono', monospace;
+      letter-spacing: 1px;
+      background-image: repeating-linear-gradient(45deg, var(--surface) 0 6px, var(--bg-black) 6px 12px);
+      background-size: 100% 3px;
+      background-repeat: repeat-x;
+      background-position: top;
+    }
+    footer span { color: var(--f1-red); }
+    .flag-icon {
+      display: inline-block;
+      vertical-align: middle;
+      margin-right: 10px;
+      transform-origin: left center;
+      animation: flag-wave 1.8s ease-in-out infinite;
+    }
+    @keyframes flag-wave {
+      0%, 100% { transform: rotate(0deg) skewY(0deg); }
+      50% { transform: rotate(-4deg) skewY(-3deg); }
     }
 
-    footer span {
-      color: var(--netflix-red);
+    /* ===== Start Lights Intro ===== */
+    #start-overlay {
+      position: fixed;
+      inset: 0;
+      background: var(--bg-black);
+      z-index: 10000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 26px;
+      transition: opacity 0.5s ease, visibility 0.5s ease;
+    }
+    #start-overlay.hide { opacity: 0; visibility: hidden; pointer-events: none; }
+    .lights { display: flex; gap: 16px; }
+    .lights span {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #2a0606;
+      border: 2px solid #3a3a3a;
+      transition: background 0.12s ease, box-shadow 0.12s ease;
+    }
+    .lights span.on {
+      background: var(--f1-red);
+      box-shadow: 0 0 20px var(--f1-red), 0 0 40px rgba(225,6,0,0.4);
+    }
+    .start-text {
+      font-family: 'JetBrains Mono', monospace;
+      letter-spacing: 6px;
+      color: var(--muted);
+      font-size: 12px;
+      text-transform: uppercase;
+    }
+    .start-text.go { color: var(--f1-red); font-weight: 700; }
+    .start-hint {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      color: #4a4a52;
+      letter-spacing: 2px;
+    }
+
+    /* ===== Tyre Cursor ===== */
+    .tyre-cursor {
+      position: fixed;
+      top: 0; left: 0;
+      width: 40px;
+      height: 40px;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      will-change: transform;
+      transition: width 0.15s ease, height 0.15s ease, filter 0.15s ease;
+      filter: drop-shadow(0 3px 6px rgba(0,0,0,0.6));
+    }
+    .tyre-cursor svg { display: block; width: 100%; height: 100%; }
+    .tyre-cursor.active {
+      width: 54px;
+      height: 54px;
+      filter: drop-shadow(0 4px 10px rgba(225,6,0,0.5));
+    }
+    @media not all and (hover: hover) and (pointer: fine) {
+      .tyre-cursor { display: none !important; }
+    }
+
+    /* ===== Telemetry Ticker ===== */
+    .ticker {
+      background: var(--f1-red);
+      overflow: hidden;
+      white-space: nowrap;
+      border-bottom: 1px solid var(--line);
+    }
+    .ticker-track {
+      display: inline-flex;
+      width: max-content;
+      animation: ticker-scroll 22s linear infinite;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      color: var(--bg-black);
+      text-transform: uppercase;
+      padding: 9px 0;
+    }
+    .ticker-track span { padding: 0 16px; }
+    @keyframes ticker-scroll {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* ===== Card overtake sweep ===== */
+    .card, .partner-card, .quali-card {
+      overflow: hidden;
+    }
+    .card::before, .partner-card::before, .quali-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -60%;
+      width: 35%;
+      height: 100%;
+      background: linear-gradient(120deg, transparent, rgba(225,6,0,0.22), transparent);
+      transform: skewX(-20deg);
+      transition: left 0.55s ease;
+      pointer-events: none;
+    }
+    .card:hover::before, .partner-card:hover::before, .quali-card:hover::before {
+      left: 130%;
+    }
+    .partner-card, .quali-card { position: relative; }
+
+    /* ===== Scroll reveal ===== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .reveal.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Footer flag crawl */
+    footer {
+      background-size: 200% 3px;
+      animation: flag-crawl 6s linear infinite;
+    }
+    @keyframes flag-crawl {
+      from { background-position: 0 top; }
+      to { background-position: -48px top; }
     }
 
     /* Responsive */
     @media(max-width: 768px) {
-      header h1 {
-        font-size: 32px;
-      }
+      header h1 { font-size: 34px; }
+      header::after { width: 220px; opacity: 0.5; }
+      .exp-right { text-align: left; }
+      .quali-card { border-right: none; border-bottom: 1px solid var(--line); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .ticker-track { animation: none; }
+      footer { animation: none; }
+      .tyre-cursor { display: none !important; }
+      #start-overlay { display: none !important; }
     }
   </style>
 </head>
 
 <body>
 
+  <!-- Race Start Intro -->
+  <div id="start-overlay">
+    <div class="lights">
+      <span></span><span></span><span></span><span></span><span></span>
+    </div>
+    <div class="start-text" id="start-text">FORMATION LAP</div>
+    <div class="start-hint">CLICK TO SKIP</div>
+  </div>
+
+  <!-- Custom Tyre Cursor -->
+  <div class="tyre-cursor" id="tyre-cursor">
+    <svg viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="48" fill="#0c0c0e"/>
+      <g>
+        <rect x="47.5" y="2" width="5" height="9" rx="1" fill="#ffcc00" transform="rotate(0.0 50 50)"/>
+        <rect x="47.5" y="2" width="5" height="9" rx="1" fill="#ffcc00" transform="rotate(18.0 50 50)"/>
+        <rect x="47.5" y="2" width="5" height="9" rx="1" fill="#ffcc00" transform="rotate(36.0 50 50)"/>
+        <rect x="47.5" y="2" width="5" height="9" rx="1" fill="#ffcc00" transform="rotate(54.0 50 50)"/>
+        <rect x="47.5" y="2" width="5" height="9" rx="1" fill="#ffcc00" transform="rotate(72.0 50 50)"/>
+        <rect x="47.5" y="2" width="5" height="9" rx="1" fill="#ffcc00" transform="rotate(90.0 50 50)"/>
+        <rect x="47.5" y="2" width="5" height="9" rx="1" fill="#ffcc00" transform="rotate(108.0 50 50)"/>
+        <rect x="47.5" y="2" width="5" height="9" rx="1" fill="#ffcc00" transform="rotate(126.0 50 50)"/>
+        <rect x="47.5" y="2" width="5" height="9" rx="1" fill="#ffcc00" transform="rotate(144.0 50 50)"/>
+        <rect x="47.5" y="2" width="5" height="9" rx="1" fill="#ffcc00" transform="rotate(162.0 50 50)"/>
+        <rect x="47.5" y="2" width="5" height="9" rx="1" fill="#ffcc00" transform="rotate(180.0 50 50)"/>
+        <rect x="47.5" y="2" width="5" height="9" rx="1" fill="#ffcc00" transform="rotate(198.0 50 50)"/>
+        <rect x="47.5" y="2" width="5" height="9" rx="1" fill="#ffcc00" transform="rotate(216.0 50 50)"/>
+        <rect x="47.5" y="2" width="5" height="9" rx="1" fill="#ffcc00" transform="rotate(234.0 50 50)"/>
+        <rect x="47.5" y="2" width="5" height="9" rx="1" fill="#ffcc00" transform="rotate(252.0 50 50)"/>
+        <rect x="47.5" y="2" width="5" height="9" rx="1" fill="#ffcc00" transform="rotate(270.0 50 50)"/>
+        <rect x="47.5" y="2" width="5" height="9" rx="1" fill="#ffcc00" transform="rotate(288.0 50 50)"/>
+        <rect x="47.5" y="2" width="5" height="9" rx="1" fill="#ffcc00" transform="rotate(306.0 50 50)"/>
+        <rect x="47.5" y="2" width="5" height="9" rx="1" fill="#ffcc00" transform="rotate(324.0 50 50)"/>
+        <rect x="47.5" y="2" width="5" height="9" rx="1" fill="#ffcc00" transform="rotate(342.0 50 50)"/>
+      </g>
+      <circle cx="50" cy="50" r="35" fill="#151517"/>
+      <circle cx="50" cy="50" r="35" fill="none" stroke="#3f3f45" stroke-width="1.5"/>
+      <g>
+        <rect x="48.3" y="16" width="3.4" height="30" rx="1.5" fill="#c8c8ce" transform="rotate(0.0 50 50)"/>
+        <rect x="48.3" y="16" width="3.4" height="30" rx="1.5" fill="#c8c8ce" transform="rotate(36.0 50 50)"/>
+        <rect x="48.3" y="16" width="3.4" height="30" rx="1.5" fill="#c8c8ce" transform="rotate(72.0 50 50)"/>
+        <rect x="48.3" y="16" width="3.4" height="30" rx="1.5" fill="#c8c8ce" transform="rotate(108.0 50 50)"/>
+        <rect x="48.3" y="16" width="3.4" height="30" rx="1.5" fill="#c8c8ce" transform="rotate(144.0 50 50)"/>
+        <rect x="48.3" y="16" width="3.4" height="30" rx="1.5" fill="#c8c8ce" transform="rotate(180.0 50 50)"/>
+        <rect x="48.3" y="16" width="3.4" height="30" rx="1.5" fill="#c8c8ce" transform="rotate(216.0 50 50)"/>
+        <rect x="48.3" y="16" width="3.4" height="30" rx="1.5" fill="#c8c8ce" transform="rotate(252.0 50 50)"/>
+        <rect x="48.3" y="16" width="3.4" height="30" rx="1.5" fill="#c8c8ce" transform="rotate(288.0 50 50)"/>
+        <rect x="48.3" y="16" width="3.4" height="30" rx="1.5" fill="#c8c8ce" transform="rotate(324.0 50 50)"/>
+      </g>
+      <circle cx="50" cy="50" r="10" fill="#e10600"/>
+      <circle cx="50" cy="50" r="10" fill="none" stroke="#151517" stroke-width="1.5"/>
+      <circle cx="50" cy="50" r="4" fill="#151517"/>
+    </svg>
+  </div>
+
   <!-- Header -->
   <header>
+    <div class="hero-top">
+      <div class="driver-number">YS</div>
+    </div>
     <h1>Yash Sargwan</h1>
-    <p>
-      SEO Executive & Digital Marketer helping brands rank competitive keywords,
-      build authority, and achieve sustainable organic growth.
+    <div class="role">Performance Marketer &amp; SEO Strategist</div>
+    <p class="tagline">
+      I build organic and paid growth engines the way a race team builds pace —
+      through data, iteration, and relentless optimization. Experience spans
+      real estate, finance, e-commerce, lifestyle, and content-led brands.
     </p>
+    <div class="stat-strip">
+      <div>
+        <div class="num mono" data-target="5" data-suffix="+">0+</div>
+        <div class="label">Industries Served</div>
+      </div>
+      <div>
+        <div class="num mono" data-target="10" data-suffix="+">0+</div>
+        <div class="label">Brands Optimized</div>
+      </div>
+      <div>
+        <div class="num mono" data-target="4" data-suffix="" data-pad="2">00</div>
+        <div class="label">Freelance Partners</div>
+      </div>
+    </div>
   </header>
+
+  <!-- Telemetry Ticker -->
+  <div class="ticker">
+    <div class="ticker-track">
+      <span>PERFORMANCE MARKETING</span><span>•</span><span>SEO STRATEGY</span><span>•</span><span>REAL ESTATE</span><span>•</span><span>FINANCE</span><span>•</span><span>E-COMMERCE</span><span>•</span><span>LOCAL SEO</span><span>•</span><span>TECHNICAL SEO</span><span>•</span>
+      <span>PERFORMANCE MARKETING</span><span>•</span><span>SEO STRATEGY</span><span>•</span><span>REAL ESTATE</span><span>•</span><span>FINANCE</span><span>•</span><span>E-COMMERCE</span><span>•</span><span>LOCAL SEO</span><span>•</span><span>TECHNICAL SEO</span><span>•</span>
+    </div>
+  </div>
 
   <!-- Professional Summary -->
   <section>
     <h2>Professional Summary</h2>
     <div class="card">
       <p>
-        Results-driven SEO professional with hands-on experience across finance,
-        stock market education, e-commerce, lifestyle brands, gemstones, and
-        content-led websites. I specialize in SEO strategies combining keyword
-        research, content optimization, and technical SEO to deliver long-term
-        rankings and consistent organic traffic.
+        Results-driven performance marketer and SEO professional with hands-on
+        experience across real estate, finance, stock market education,
+        e-commerce, lifestyle brands, gemstones, and content-led websites.
+        I combine performance marketing, keyword research, content optimization,
+        and technical SEO to deliver long-term rankings, qualified leads, and
+        consistent organic and paid growth.
       </p>
+    </div>
+  </section>
+
+  <!-- Experience -->
+  <section>
+    <h2>Experience<span class="sub">Track Record</span></h2>
+
+    <div class="exp-item">
+      <div class="exp-left">
+        <h3>Performance Marketer</h3>
+        <div class="company">Moneymonial Realty Pvt. Ltd.</div>
+        <p>
+          Driving lead generation and paid + organic performance for a
+          Noida / Greater Noida / Yamuna Expressway real estate platform —
+          covering campaign strategy, funnel optimization, and search visibility
+          across residential and commercial listings.
+        </p>
+        <div class="badge">DRS ENABLED</div>
+      </div>
+      <div class="exp-right">
+        Real Estate · NCR<br>Performance Marketing
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-left">
+        <h3>SEO Executive</h3>
+        <div class="company">Freelance / Agency Engagements</div>
+        <p>
+          SEO delivery across finance, lifestyle, gemstones, and e-commerce
+          clients — keyword research, on-page and technical audits, and
+          content-led organic growth strategies.
+        </p>
+      </div>
+      <div class="exp-right">
+        Multi-Industry<br>SEO &amp; Content
+      </div>
     </div>
   </section>
 
   <!-- Core Skills -->
   <section>
-    <h2>Core SEO Skills</h2>
+    <h2>Core Skills<span class="compound compound-soft">Soft · Max Grip</span></h2>
     <div class="skills">
-      <span>Keyword Research & Intent Mapping</span>
+      <span>Performance Marketing</span>
+      <span>Keyword Research &amp; Intent Mapping</span>
       <span>On-Page SEO</span>
       <span>Technical SEO</span>
-      <span>Content SEO & Blogging</span>
+      <span>Content SEO &amp; Blogging</span>
       <span>Backlink Building</span>
       <span>Local SEO</span>
       <span>E-commerce SEO</span>
-      <span>SEO Analytics & Reporting</span>
+      <span>SEO Analytics &amp; Reporting</span>
     </div>
   </section>
 
   <!-- Tools -->
   <section>
-    <h2>Tools & Platforms</h2>
+    <h2>Tools &amp; Platforms<span class="compound compound-medium">Medium · Balanced</span></h2>
     <div class="skills">
       <span>Google Search Console</span>
       <span>Google Analytics (GA4)</span>
+      <span>Google Ads / Meta Ads</span>
       <span>Ahrefs / SEMrush</span>
       <span>Screaming Frog</span>
       <span>Ubersuggest</span>
@@ -193,10 +749,11 @@
 
   <!-- Projects -->
   <section>
-    <h2>SEO Projects & Experience</h2>
+    <h2>Projects &amp; Experience<span class="sub">Podium Highlights</span></h2>
     <div class="grid">
       <div class="card">
-        <h3>Finance & Stock Market SEO</h3>
+        <span class="pos p1">P1</span>
+        <h3>Finance &amp; Stock Market SEO</h3>
         <p>
           SEO-optimized blogs targeting high-intent keywords like
           <strong>stock market course</strong> and share-price queries (NMDC,
@@ -205,15 +762,17 @@
       </div>
 
       <div class="card">
-        <h3>E-commerce & Lifestyle SEO</h3>
+        <span class="pos p2">P2</span>
+        <h3>E-commerce &amp; Lifestyle SEO</h3>
         <p>
-          Product & category page optimization, image SEO, internal linking,
+          Product &amp; category page optimization, image SEO, internal linking,
           and blog-led traffic strategies for lifestyle brands.
         </p>
       </div>
 
       <div class="card">
-        <h3>Crystals & Gemstone Content SEO</h3>
+        <span class="pos p3">P3</span>
+        <h3>Crystals &amp; Gemstone Content SEO</h3>
         <p>
           Long-form informational blogs on Selenite, Crystal Bracelets,
           Piezoelectric Crystals, and Koh-i-Noor using semantic SEO.
@@ -222,45 +781,188 @@
     </div>
   </section>
 
-  <!-- Methodology -->
+  <!-- Methodology as Race Strategy -->
   <section>
-    <h2>SEO Methodology</h2>
-    <div class="grid">
-      <div class="card">
-        <h3>1. Research & Strategy</h3>
-        <p>Keyword research, competitor analysis, and intent-based SEO roadmaps.</p>
+    <h2>Race Strategy<span class="sub">How I Approach Every Campaign</span></h2>
+    <div class="quali-grid">
+      <div class="quali-card">
+        <div class="quali-tag">Q1</div>
+        <h3>Research &amp; Strategy</h3>
+        <p>Keyword research, competitor analysis, and intent-based roadmaps.</p>
       </div>
-      <div class="card">
-        <h3>2. On-Page & Technical SEO</h3>
+      <div class="quali-card">
+        <div class="quali-tag">Q2</div>
+        <h3>On-Page &amp; Technical</h3>
         <p>Optimizing structure, content, speed, indexing, and internal links.</p>
       </div>
-      <div class="card">
-        <h3>3. Content & Authority</h3>
-        <p>SEO-friendly content with white-hat backlink building.</p>
+      <div class="quali-card">
+        <div class="quali-tag">Q3</div>
+        <h3>Content &amp; Authority</h3>
+        <p>SEO-friendly content paired with white-hat backlink building.</p>
       </div>
-      <div class="card">
-        <h3>4. Tracking & Optimization</h3>
-        <p>Continuous performance tracking and refinement for growth.</p>
+      <div class="quali-card">
+        <div class="quali-tag">RACE</div>
+        <h3>Tracking &amp; Optimization</h3>
+        <p>Live performance tracking and continuous refinement for growth.</p>
       </div>
     </div>
   </section>
 
   <!-- Industries -->
   <section>
-    <h2>Industries Worked With</h2>
+    <h2>Industries Worked With<span class="compound compound-hard">Hard · Durable Reach</span></h2>
     <div class="skills">
-      <span>Stock Market & Finance</span>
-      <span>Home Decor & Lifestyle</span>
-      <span>Gemstones & Jewelry</span>
+      <span>Real Estate</span>
+      <span>Stock Market &amp; Finance</span>
+      <span>Home Decor &amp; Lifestyle</span>
+      <span>Gemstones &amp; Jewelry</span>
       <span>E-commerce Brands</span>
-      <span>Education & Training</span>
+      <span>Education &amp; Training</span>
+    </div>
+  </section>
+
+  <!-- Freelance / Partner Garage -->
+  <section>
+    <h2>Freelance Work<span class="sub">Partner Garage</span></h2>
+    <div class="partners">
+      <div class="partner-card">
+        <div class="ptag">Freelance · Local Directory</div>
+        <h3>Mumbai Yellow Pages</h3>
+        <p>SEO and listing visibility support for a Mumbai-based local business directory.</p>
+      </div>
+      <div class="partner-card">
+        <div class="ptag">Freelance · Paints &amp; Coatings</div>
+        <h3>Star Shield Paint</h3>
+        <p>Search optimization and content support for a paints and coatings brand.</p>
+      </div>
+      <div class="partner-card">
+        <div class="ptag">Freelance · Financial Education</div>
+        <h3>ICFM India</h3>
+        <p>SEO support for a stock market and financial markets training institute.</p>
+      </div>
+      <div class="partner-card">
+        <div class="ptag">Freelance · Real Estate</div>
+        <h3>Arorra Properties</h3>
+        <p>SEO and organic visibility work for a real estate listings and services brand.</p>
+      </div>
     </div>
   </section>
 
   <!-- Footer -->
   <footer>
-    © 2025 <span>Rishe Sargwan</span> • SEO Portfolio • Organic Growth Focused
+    <svg class="flag-icon" width="18" height="14" viewBox="0 0 18 14" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <rect x="0" y="0" width="3" height="3.5" fill="#f2f2f0"/><rect x="3" y="0" width="3" height="3.5" fill="#0c0c0e"/><rect x="6" y="0" width="3" height="3.5" fill="#f2f2f0"/><rect x="9" y="0" width="3" height="3.5" fill="#0c0c0e"/><rect x="12" y="0" width="3" height="3.5" fill="#f2f2f0"/><rect x="15" y="0" width="3" height="3.5" fill="#0c0c0e"/>
+      <rect x="0" y="3.5" width="3" height="3.5" fill="#0c0c0e"/><rect x="3" y="3.5" width="3" height="3.5" fill="#f2f2f0"/><rect x="6" y="3.5" width="3" height="3.5" fill="#0c0c0e"/><rect x="9" y="3.5" width="3" height="3.5" fill="#f2f2f0"/><rect x="12" y="3.5" width="3" height="3.5" fill="#0c0c0e"/><rect x="15" y="3.5" width="3" height="3.5" fill="#f2f2f0"/>
+      <rect x="0" y="7" width="3" height="3.5" fill="#f2f2f0"/><rect x="3" y="7" width="3" height="3.5" fill="#0c0c0e"/><rect x="6" y="7" width="3" height="3.5" fill="#f2f2f0"/><rect x="9" y="7" width="3" height="3.5" fill="#0c0c0e"/><rect x="12" y="7" width="3" height="3.5" fill="#f2f2f0"/><rect x="15" y="7" width="3" height="3.5" fill="#0c0c0e"/>
+      <rect x="0" y="10.5" width="3" height="3.5" fill="#0c0c0e"/><rect x="3" y="10.5" width="3" height="3.5" fill="#f2f2f0"/><rect x="6" y="10.5" width="3" height="3.5" fill="#0c0c0e"/><rect x="9" y="10.5" width="3" height="3.5" fill="#f2f2f0"/><rect x="12" y="10.5" width="3" height="3.5" fill="#0c0c0e"/><rect x="15" y="10.5" width="3" height="3.5" fill="#f2f2f0"/>
+    </svg>
+    &copy; 2025 <span>Yash Sargwan</span> &middot; Performance Marketing &amp; SEO Portfolio &middot; Organic + Paid Growth Focused
   </footer>
+
+  <script>
+    // ===== Race start (lights-out) intro =====
+    (function () {
+      var overlay = document.getElementById('start-overlay');
+      var lights = overlay.querySelectorAll('.lights span');
+      var startText = document.getElementById('start-text');
+      var finished = false;
+
+      function runCountUp() {
+        document.querySelectorAll('.num[data-target]').forEach(function (el) {
+          var target = parseInt(el.getAttribute('data-target'), 10);
+          var suffix = el.getAttribute('data-suffix') || '';
+          var pad = parseInt(el.getAttribute('data-pad') || '0', 10);
+          var start = 0;
+          var duration = 900;
+          var startTime = null;
+          function step(ts) {
+            if (!startTime) startTime = ts;
+            var progress = Math.min((ts - startTime) / duration, 1);
+            var value = Math.floor(progress * target);
+            var display = pad ? String(value).padStart(pad, '0') : String(value);
+            el.textContent = display + suffix;
+            if (progress < 1) requestAnimationFrame(step);
+          }
+          requestAnimationFrame(step);
+        });
+      }
+
+      function finish() {
+        if (finished) return;
+        finished = true;
+        overlay.classList.add('hide');
+        runCountUp();
+        setTimeout(function () { overlay.style.display = 'none'; }, 550);
+      }
+
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        overlay.style.display = 'none';
+        runCountUp();
+      } else {
+        overlay.addEventListener('click', finish);
+        var i = 0;
+        var seq = setInterval(function () {
+          if (i < lights.length) {
+            lights[i].classList.add('on');
+            i++;
+          } else {
+            clearInterval(seq);
+            setTimeout(function () {
+              lights.forEach(function (l) { l.classList.remove('on'); });
+              startText.textContent = 'GO';
+              startText.classList.add('go');
+              setTimeout(finish, 350);
+            }, 320);
+          }
+        }, 220);
+        // hard safety fallback in case anything stalls
+        setTimeout(finish, 4000);
+      }
+    })();
+
+    // ===== Tyre cursor =====
+    (function () {
+      var cursor = document.getElementById('tyre-cursor');
+      if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+      var rotation = 0;
+      var lastX = null;
+      window.addEventListener('mousemove', function (e) {
+        cursor.style.left = e.clientX + 'px';
+        cursor.style.top = e.clientY + 'px';
+        if (lastX !== null) rotation += (e.clientX - lastX) * 2.2;
+        lastX = e.clientX;
+        cursor.style.transform = 'translate(-50%, -50%) rotate(' + rotation + 'deg)';
+      });
+      var interactive = document.querySelectorAll('a, .card, .partner-card, .quali-card, .skills span, .exp-item');
+      interactive.forEach(function (el) {
+        el.addEventListener('mouseenter', function () { cursor.classList.add('active'); });
+        el.addEventListener('mouseleave', function () { cursor.classList.remove('active'); });
+      });
+      document.body.style.cursor = 'none';
+    })();
+
+    // ===== Scroll reveal =====
+    (function () {
+      var targets = document.querySelectorAll('h2, .card, .exp-item, .partner-card, .quali-card');
+      targets.forEach(function (el, idx) {
+        el.classList.add('reveal');
+        el.style.transitionDelay = (idx % 4) * 70 + 'ms';
+      });
+      if (!('IntersectionObserver' in window)) {
+        targets.forEach(function (el) { el.classList.add('in-view'); });
+        return;
+      }
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in-view');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.15 });
+      targets.forEach(function (el) { observer.observe(el); });
+    })();
+  </script>
 
 </body>
 </html>
